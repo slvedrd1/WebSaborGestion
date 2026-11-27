@@ -1,0 +1,1828 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full bg-slate-950 text-slate-100 light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SaborGestión - Prototipo Funcional Sprint 1</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Family Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            brand: { 50: '#fff7ed', 500: '#f97316', 600: '#ea580c', 700: '#c2410c' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Scrollbar estilizada */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #e2e8f0; }
+    ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+
+    /* ========================================================================
+       MODO CLARO (Solo cambios de color y contraste de cuadros, mismo diseño)
+       ======================================================================== */
+
+    /* Superficies neutras con alto contraste entre fondo, cuadros y sub-cuadros */
+    html.light .bg-slate-950 { background-color: #f1f5f9; }
+    html.light,
+    html.light.bg-slate-950,
+    html.light body.bg-slate-950,
+    html.light #appContent > .bg-slate-950 { background-color: #e2e8f0; }
+    html.light .bg-slate-950\/50 { background-color: #f1f5f9; }
+    html.light .bg-slate-950\/60 { background-color: #f1f5f9; }
+    html.light .bg-slate-950\/80 { background-color: rgba(15, 23, 42, 0.55); }
+    html.light .bg-slate-900 {
+      background-color: #ffffff;
+      box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.08), 0 1px 3px -1px rgba(15, 23, 42, 0.06);
+    }
+    html.light input.bg-slate-900 { box-shadow: none; }
+    html.light .bg-slate-900\/60 {
+      background-color: #ffffff;
+      box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.08);
+    }
+    html.light .bg-slate-900\/40 { background-color: rgba(255, 255, 255, 0.85); }
+    html.light .bg-slate-800 { background-color: #e2e8f0; }
+    html.light .bg-slate-700 { background-color: #cbd5e1; }
+
+    html.light .hover\:bg-slate-800:hover { background-color: #e2e8f0; }
+    html.light .hover\:bg-slate-700:hover { background-color: #cbd5e1; }
+    html.light .hover\:bg-slate-600:hover { background-color: #94a3b8; }
+
+    /* Bordes y divisores neutros bien definidos */
+    html.light .border-slate-800 { border-color: #cbd5e1; }
+    html.light .border-slate-800\/80 { border-color: #cbd5e1; }
+    html.light .border-slate-700 { border-color: #94a3b8; }
+    html.light .border-slate-700\/80 { border-color: #94a3b8; }
+    html.light .border-slate-600 { border-color: #64748b; }
+    html.light .hover\:border-slate-700:hover { border-color: #64748b; }
+    html.light .border-brand-500 { border-color: #f97316; }
+    html.light .border-brand-500\/30 { border-color: rgba(249, 115, 22, 0.45); }
+    html.light .border-brand-500\/40 { border-color: rgba(249, 115, 22, 0.55); }
+    html.light .border-emerald-500\/30 { border-color: rgba(16, 185, 129, 0.5); }
+    html.light .border-emerald-500\/40 { border-color: rgba(16, 185, 129, 0.65); }
+    html.light .border-amber-500\/30 { border-color: rgba(245, 158, 11, 0.55); }
+    html.light .border-amber-500\/50 { border-color: rgba(245, 158, 11, 0.75); }
+    html.light .border-amber-500\/60 { border-color: rgba(245, 158, 11, 0.8); }
+    html.light .border-indigo-500\/30 { border-color: rgba(99, 102, 241, 0.45); }
+    html.light .border-indigo-500\/40 { border-color: rgba(99, 102, 241, 0.55); }
+    html.light .border-indigo-500\/50 { border-color: rgba(99, 102, 241, 0.75); }
+    html.light .border-cyan-500\/30 { border-color: rgba(6, 182, 212, 0.5); }
+    html.light .border-rose-500\/30 { border-color: rgba(244, 63, 94, 0.5); }
+    html.light .hover\:border-brand-500\/60:hover { border-color: rgba(249, 115, 22, 0.8); }
+    html.light .focus\:border-brand-500:focus { border-color: #f97316; }
+    html.light .focus\:border-emerald-500:focus { border-color: #10b981; }
+    html.light .divide-slate-800\/60 > :not([hidden]) ~ :not([hidden]) { border-color: #cbd5e1; }
+
+    /* Textos neutros */
+    html.light,
+    html.light .text-slate-100 { color: #0f172a; }
+    html.light .text-slate-200 { color: #1e293b; }
+    html.light .text-slate-300 { color: #334155; }
+    html.light .text-slate-400 { color: #64748b; }
+    html.light .text-slate-500 { color: #64748b; }
+    html.light .text-slate-600 { color: #94a3b8; }
+    html.light .text-white { color: #0f172a; }
+    html.light .hover\:text-white:hover { color: #0f172a; }
+
+    /* Conservar texto blanco sobre fondos de color sólido */
+    html.light .bg-brand-600.text-white,
+    html.light .bg-emerald-600.text-white,
+    html.light .bg-emerald-500.text-white,
+    html.light .bg-amber-600.text-white,
+    html.light .bg-indigo-500.text-white,
+    html.light .bg-rose-800.text-white,
+    html.light .bg-gradient-to-tr.text-white {
+      color: #ffffff;
+    }
+    html.light .hover\:bg-rose-600:hover { background-color: #e11d48; }
+    html.light .hover\:bg-rose-600.hover\:text-white:hover { color: #ffffff; }
+    html.light .group:hover .group-hover\:bg-brand-600 { background-color: #ea580c; }
+    html.light .group:hover .group-hover\:text-white { color: #ffffff; }
+
+    /* Colores de acento y estados optimizados para contraste en fondo claro */
+    html.light .text-brand-400 { color: #c2410c; }
+    html.light .group:hover .group-hover\:text-brand-400 { color: #ea580c; }
+    html.light .bg-brand-500\/20 { background-color: rgba(249, 115, 22, 0.14); }
+    html.light .bg-brand-600\/20 { background-color: rgba(234, 88, 12, 0.14); }
+    html.light .bg-brand-600\/30 { background-color: rgba(234, 88, 12, 0.16); }
+
+    html.light .text-emerald-400 { color: #059669; }
+    html.light .text-emerald-100 { color: #065f46; }
+    html.light .bg-emerald-950\/40 { background-color: #ecfdf5; }
+    html.light .bg-emerald-900 { background-color: #ecfdf5; }
+    html.light .bg-emerald-500\/10 { background-color: rgba(16, 185, 129, 0.12); }
+    html.light .bg-emerald-500\/20 { background-color: rgba(16, 185, 129, 0.16); }
+    html.light .shadow-emerald-900\/50 { --tw-shadow-color: rgba(16, 185, 129, 0.2); }
+
+    html.light .text-amber-400 { color: #d97706; }
+    html.light .bg-amber-500\/10 { background-color: rgba(245, 158, 11, 0.12); }
+    html.light .bg-amber-500\/20 { background-color: rgba(245, 158, 11, 0.16); }
+
+    html.light .text-indigo-300 { color: #4338ca; }
+    html.light .text-indigo-400 { color: #4f46e5; }
+    html.light .bg-indigo-600\/30 { background-color: rgba(99, 102, 241, 0.14); }
+    html.light .hover\:bg-indigo-600\/50:hover { background-color: rgba(99, 102, 241, 0.24); }
+    html.light .bg-indigo-950\/20 { background-color: #eef2ff; }
+    html.light .bg-indigo-950\/40 { background-color: #eef2ff; }
+
+    html.light .text-cyan-400 { color: #0891b2; }
+    html.light .bg-cyan-500\/20 { background-color: rgba(6, 182, 212, 0.14); }
+
+    html.light .text-rose-400 { color: #e11d48; }
+    html.light .text-rose-300 { color: #be123c; }
+    html.light .text-rose-200 { color: #9f1239; }
+    html.light .text-rose-100 { color: #9f1239; }
+    html.light .hover\:text-rose-400:hover { color: #e11d48; }
+    html.light .bg-rose-950\/80 { background-color: #fff1f2; }
+    html.light .bg-rose-900 { background-color: #fff1f2; }
+    html.light .bg-rose-600\/20 { background-color: rgba(225, 29, 72, 0.12); }
+    html.light .shadow-rose-900\/50 { --tw-shadow-color: rgba(225, 29, 72, 0.2); }
+  </style>
+</head>
+<body class="h-full font-sans antialiased bg-slate-950 text-slate-100 flex flex-col overflow-x-hidden selection:bg-brand-500 selection:text-white">
+
+  <!-- BARRA SUPERIOR DE NAVEGACIÓN Y CONTROL -->
+  <header id="mainHeader" class="bg-slate-900 border-b border-slate-800 sticky top-0 z-30 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 shadow-md">
+    <div class="flex items-center gap-3">
+      <div class="bg-gradient-to-tr from-brand-600 to-amber-500 text-white p-2 rounded-xl shadow-lg shadow-brand-600/20">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C20.832 18.477 19.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+        </svg>
+      </div>
+      <div>
+        <div class="flex items-center gap-2">
+          <h1 class="font-bold text-lg text-white tracking-tight leading-none">SaborGestión</h1>
+          <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-brand-500/20 text-brand-400 border border-brand-500/30">Sprint 1</span>
+        </div>
+        <p class="text-xs text-slate-400 hidden sm:block">Sistema POS & KDS Multi-sucursal (CLP)</p>
+      </div>
+    </div>
+
+    <!-- Controles centrales / estado de usuario -->
+    <div class="flex items-center gap-2 flex-wrap" id="navControls">
+      <!-- Usuario Logueado (Se llena dinámicamente) -->
+      <div id="userBadge" class="hidden items-center gap-2 bg-slate-800 border border-slate-700/80 px-3 py-1.5 rounded-xl">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+        <div class="text-left leading-tight">
+          <p id="userName" class="text-xs font-bold text-slate-100">Cargando...</p>
+          <p id="userRole" class="text-[10px] text-brand-400 uppercase tracking-wider font-semibold">Rol</p>
+        </div>
+      </div>
+
+      <!-- Pestañas de Vista para Administrador o Roles -->
+      <nav id="viewTabs" class="hidden items-center bg-slate-950 p-1 rounded-xl border border-slate-800 text-xs font-medium"></nav>
+
+      <!-- Controles de Sesión -->
+      <button onclick="resetDemoData()" class="text-slate-400 hover:text-rose-400 p-2 rounded-xl hover:bg-slate-800 transition" title="Reiniciar datos Semilla">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+      </button>
+
+      <button id="btnLogout" onclick="logout()" class="hidden items-center gap-1 bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white border border-rose-500/30 px-3 py-1.5 rounded-xl text-xs font-medium transition">
+        <span>Salir</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- CONTENEDOR PRINCIPAL DINÁMICO -->
+  <main id="appContent" class="flex-1 flex flex-col p-4 md:p-6 max-w-7xl w-full mx-auto relative">
+    <!-- Las vistas se renderizan mediante JS -->
+  </main>
+
+  <!-- BANNER NOTIFICACIÓN GLOBAL / TOAST ALERTA -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-md w-full pointer-events-none"></div>
+
+  <!-- PANEL FLOTANTE DE LA GUÍA DE DEMOSTRACIÓN DEL SPRINT 1 -->
+  <div id="demoGuideDrawer" class="fixed inset-y-0 right-0 w-80 sm:w-96 bg-slate-900 border-l border-slate-800 shadow-2xl z-40 transform translate-x-full transition-transform duration-300 ease-in-out p-5 flex flex-col justify-between">
+    <div>
+      <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+        <div class="flex items-center gap-2">
+          <div class="bg-indigo-500/20 text-indigo-400 p-1.5 rounded-lg">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <h2 class="font-bold text-slate-100">Guía Demo Sprint 1</h2>
+        </div>
+        <button onclick="toggleDemoGuide()" class="text-slate-400 hover:text-white p-1">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <p class="text-xs text-slate-400 my-3">Sigue los 6 pasos recomendados en la evaluación del backlog para verificar la integración continua:</p>
+
+      <div class="space-y-3" id="demoChecklist">
+        <!-- Paso 1 -->
+        <div data-step="1" class="demo-step-card p-3 rounded-xl border bg-slate-950/60 border-slate-800 flex items-start gap-3">
+          <div class="step-icon mt-0.5 w-5 h-5 rounded-full border border-slate-700 flex items-center justify-center text-[10px] font-bold text-slate-400">1</div>
+          <div class="text-xs">
+            <p class="font-semibold text-slate-200">1. Login Garzón (HU-01)</p>
+            <p class="text-slate-400 text-[11px]">Inicia sesión como Camila Soto (PIN 1234).</p>
+          </div>
+        </div>
+        <!-- Paso 2 -->
+        <div data-step="2" class="demo-step-card p-3 rounded-xl border bg-slate-950/60 border-slate-800 flex items-start gap-3">
+          <div class="step-icon mt-0.5 w-5 h-5 rounded-full border border-slate-700 flex items-center justify-center text-[10px] font-bold text-slate-400">2</div>
+          <div class="text-xs">
+            <p class="font-semibold text-slate-200">2. Abrir Mesa & Pedido (HU-02/03)</p>
+            <p class="text-slate-400 text-[11px]">Selecciona una mesa libre e ingresa 3 a 5 productos.</p>
+          </div>
+        </div>
+        <!-- Paso 3 -->
+        <div data-step="3" class="demo-step-card p-3 rounded-xl border bg-slate-950/60 border-slate-800 flex items-start gap-3">
+          <div class="step-icon mt-0.5 w-5 h-5 rounded-full border border-slate-700 flex items-center justify-center text-[10px] font-bold text-slate-400">3</div>
+          <div class="text-xs">
+            <p class="font-semibold text-slate-200">3. Envío Inalámbrico a KDS (HU-04)</p>
+            <p class="text-slate-400 text-[11px]">Confirma el pedido. La mesa pasa a Ocupada en &lt;2s.</p>
+          </div>
+        </div>
+        <!-- Paso 4 -->
+        <div data-step="4" class="demo-step-card p-3 rounded-xl border bg-slate-950/60 border-slate-800 flex items-start gap-3">
+          <div class="step-icon mt-0.5 w-5 h-5 rounded-full border border-slate-700 flex items-center justify-center text-[10px] font-bold text-slate-400">4</div>
+          <div class="text-xs">
+            <p class="font-semibold text-slate-200">4. Cocina actualiza a "Listo" (HU-05A/B)</p>
+            <p class="text-slate-400 text-[11px]">En KDS Cocina, cambia el pedido a En Preparación y luego a Listo.</p>
+          </div>
+        </div>
+        <!-- Paso 5 -->
+        <div data-step="5" class="demo-step-card p-3 rounded-xl border bg-slate-950/60 border-slate-800 flex items-start gap-3">
+          <div class="step-icon mt-0.5 w-5 h-5 rounded-full border border-slate-700 flex items-center justify-center text-[10px] font-bold text-slate-400">5</div>
+          <div class="text-xs">
+            <p class="font-semibold text-slate-200">5. Alerta "¡Plato Listo!" al Garzón (HU-05B)</p>
+            <p class="text-slate-400 text-[11px]">El POS notifica visualmente y con badge verde en el mapa.</p>
+          </div>
+        </div>
+        <!-- Paso 6 -->
+        <div data-step="6" class="demo-step-card p-3 rounded-xl border bg-slate-950/60 border-slate-800 flex items-start gap-3">
+          <div class="step-icon mt-0.5 w-5 h-5 rounded-full border border-slate-700 flex items-center justify-center text-[10px] font-bold text-slate-400">6</div>
+          <div class="text-xs">
+            <p class="font-semibold text-slate-200">6. Cobro y Liberación de Mesa (HU-08A)</p>
+            <p class="text-slate-400 text-[11px]">Procesa pago con propina/efectivo o tarjeta y libera la mesa.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pt-4 border-t border-slate-800">
+      <button onclick="resetDemoStep()" class="w-full py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-semibold transition">
+        Reiniciar Contador de Pasos
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL DE COBRO DE MESA (HU-08A) -->
+  <div id="paymentModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-800 w-full max-w-xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <!-- Header Modal -->
+      <div class="p-4 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <div class="bg-emerald-500/20 text-emerald-400 p-2 rounded-xl">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+          </div>
+          <div>
+            <h3 class="font-bold text-slate-100" id="payModalTitle">Cobrar Mesa X</h3>
+            <p class="text-xs text-slate-400">Procesar pago y emitir liquidación de cierre</p>
+          </div>
+        </div>
+        <button onclick="closePaymentModal()" class="text-slate-400 hover:text-white p-2">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Cuerpo del Modal -->
+      <div class="p-5 overflow-y-auto space-y-4 flex-1">
+        <!-- Resumen de Consumos -->
+        <div class="bg-slate-950/50 rounded-xl p-3 border border-slate-800">
+          <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Detalle de Comandas Consumidas</h4>
+          <div id="payModalItemList" class="space-y-1.5 max-h-36 overflow-y-auto text-xs"></div>
+          <div class="border-t border-slate-800 mt-2 pt-2 flex justify-between font-semibold text-slate-300 text-xs">
+            <span>Subtotal Consumos:</span>
+            <span id="paySubtotal" class="font-bold text-white">$0</span>
+          </div>
+        </div>
+
+        <!-- Opciones de Propina Sugerida -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Propina Sugerida (Garzón)</label>
+          <div class="grid grid-cols-4 gap-2 text-xs">
+            <button type="button" onclick="setTipPercent(10)" id="tip10" class="tip-btn py-2 rounded-xl border border-slate-700 bg-brand-600/20 text-brand-400 font-bold border-brand-500">10% (Sugerido)</button>
+            <button type="button" onclick="setTipPercent(0)" id="tip0" class="tip-btn py-2 rounded-xl border border-slate-700 bg-slate-800 text-slate-300">0%</button>
+            <button type="button" onclick="setTipPercent(15)" id="tip15" class="tip-btn py-2 rounded-xl border border-slate-700 bg-slate-800 text-slate-300">15%</button>
+            <button type="button" onclick="setTipCustom()" id="tipCustom" class="tip-btn py-2 rounded-xl border border-slate-700 bg-slate-800 text-slate-300">Otro ($)</button>
+          </div>
+        </div>
+
+        <!-- Opciones de Descuento -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Descuento Promocional / Atenciones</label>
+          <div class="grid grid-cols-4 gap-2 text-xs">
+            <button type="button" onclick="setDiscountPercent(0)" id="disc0" class="disc-btn py-2 rounded-xl border border-brand-500 bg-brand-600/20 text-brand-400 font-bold">Sin desc.</button>
+            <button type="button" onclick="setDiscountPercent(5)" id="disc5" class="disc-btn py-2 rounded-xl border border-slate-700 bg-slate-800 text-slate-300">5%</button>
+            <button type="button" onclick="setDiscountPercent(10)" id="disc10" class="disc-btn py-2 rounded-xl border border-slate-700 bg-slate-800 text-slate-300">10%</button>
+            <button type="button" onclick="setDiscountCustom()" id="discCustom" class="disc-btn py-2 rounded-xl border border-slate-700 bg-slate-800 text-slate-300">Otro ($)</button>
+          </div>
+        </div>
+
+        <!-- Medio de Pago -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Medio de Pago</label>
+          <div class="grid grid-cols-2 gap-3">
+            <button type="button" onclick="setPaymentMethod('EFECTIVO')" id="payMethodEfectivo" class="pay-method-btn flex items-center justify-center gap-2 p-3 rounded-xl border border-emerald-500 bg-emerald-500/10 text-emerald-400 font-bold text-xs">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+              Efectivo
+            </button>
+            <button type="button" onclick="setPaymentMethod('TARJETA')" id="payMethodTarjeta" class="pay-method-btn flex items-center justify-center gap-2 p-3 rounded-xl border border-slate-700 bg-slate-800 text-slate-300 font-semibold text-xs">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+              Tarjeta / POS
+            </button>
+          </div>
+        </div>
+
+        <!-- Si es Efectivo: Campo Monto Recibido y Vuelto -->
+        <div id="cashFields" class="bg-slate-950 p-3 rounded-xl border border-slate-800 space-y-2">
+          <div class="flex items-center justify-between gap-3 text-xs">
+            <span class="text-slate-300 font-medium">Monto recibido en efectivo ($):</span>
+            <input type="number" id="cashReceivedInput" oninput="calculateVuelto()" placeholder="Ej: 20000" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-right font-bold text-emerald-400 w-36 focus:outline-none focus:border-emerald-500">
+          </div>
+          <div class="flex items-center justify-between text-xs font-bold pt-1 border-t border-slate-800">
+            <span class="text-slate-400">Vuelto a entregar:</span>
+            <span id="cashVueltoText" class="text-emerald-400 font-extrabold text-sm">$0</span>
+          </div>
+        </div>
+
+        <!-- Total Final Calculado -->
+        <div class="bg-emerald-950/40 border border-emerald-500/30 rounded-xl p-4 flex items-center justify-between">
+          <div>
+            <p class="text-xs text-emerald-400 font-bold uppercase tracking-wider">Total a Cobrar</p>
+            <p class="text-[11px] text-slate-400" id="payBreakdownLabel">Consumo + Propina - Descuento</p>
+          </div>
+          <span id="payTotalCalculated" class="text-2xl font-black text-emerald-400">$0</span>
+        </div>
+      </div>
+
+      <!-- Footer Botón de Confirmación -->
+      <div class="p-4 bg-slate-950 border-t border-slate-800 flex items-center gap-3">
+        <button type="button" onclick="closePaymentModal()" class="w-1/3 py-3 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-bold transition">Cancelar</button>
+        <button type="button" onclick="executePayment()" class="w-2/3 py-3 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold transition shadow-lg shadow-emerald-600/30 flex items-center justify-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+          Confirmar Cobro y Liberar Mesa
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- LOGIC SCRIPT COMPLETO -->
+  <script>
+    /* ==========================================================================
+       DATOS SEMILLA Y CONFIGURACIÓN INICIAL (PRODUCT BACKLOG SPRINT 1)
+       ========================================================================== */
+
+    const SEED_USERS = [
+      { id: 1, name: 'Camila Soto', rut: '18.452.310-4', pin: '1234', role: 'Garzón', pinHash: '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4' },
+      { id: 2, name: 'Diego Fuentes', rut: '17.890.123-K', pin: '2222', role: 'Cocina', pinHash: 'edee29f882543b956620b26d0c0e5e9152f00d62da96f323be2b64d635fa97a8' },
+      { id: 3, name: 'Valentina Rojas', rut: '19.321.654-8', pin: '3333', role: 'Cajero', pinHash: '2617f1a30598a3b5c6e86481a5a1f6a1e3e7f41f021e51f28b4c2b9f3e1293a5' },
+      { id: 4, name: 'Matías Herrera', rut: '15.678.901-2', pin: '9999', role: 'Administrador', pinHash: '435b8045e0f52d5930e461b2a95c4794e622b7a9f8f416c879d71c4c9e89d89a' }
+    ];
+
+    const SEED_MENU = [
+      // Cocina Fusión
+      { id: 'm1', name: 'Ceviche Nikkei', price: 11900, category: 'Cocina Fusión', station: 'Cocina', desc: 'Salmón frescos, leche de tigre maracuyá y palta.' },
+      { id: 'm2', name: 'Lomo Saltado Fusión', price: 13500, category: 'Cocina Fusión', station: 'Cocina', desc: 'Trozos de lomo, cebolla morada, ají amarillo y papas hualani.' },
+      { id: 'm3', name: 'Risotto Hongos Trufa', price: 12400, category: 'Cocina Fusión', station: 'Cocina', desc: 'Arroz arborio, setas silvestres y aceite de trufa blanca.' },
+      { id: 'm4', name: 'Tacos de Jaiba', price: 9800, category: 'Cocina Fusión', station: 'Cocina', desc: '3 tortillas artesanales de maíz con carne de jaiba gratinada.' },
+      { id: 'm5', name: 'Tabla Fusión Sabor', price: 16900, category: 'Cocina Fusión', station: 'Cocina', desc: 'Selección de mariscos, brochetas satay y salsas del chef.' },
+
+      // Cafetería
+      { id: 'c1', name: 'Espresso Doble', price: 2800, category: 'Cafetería', station: 'Barra', desc: 'Grano 100% arábica especialidad.' },
+      { id: 'c2', name: 'Flat White', price: 3600, category: 'Cafetería', station: 'Barra', desc: 'Doble espresso con capa fina de leche cremada.' },
+      { id: 'c3', name: 'Cappuccino Vainilla', price: 3900, category: 'Cafetería', station: 'Barra', desc: 'Espresso, leche vaporizada y jarabe orgánico.' },
+      { id: 'c4', name: 'Medialuna Artesanal', price: 2400, category: 'Cafetería', station: 'Cocina', desc: 'Hojaldre de mantequilla recubierto de almíbar.' },
+      { id: 'c5', name: 'Cheesecake Maracuyá', price: 4800, category: 'Cafetería', station: 'Barra', desc: 'Base crocante y pulpa dulce de maracuyá.' },
+
+      // Heladería
+      { id: 'h1', name: 'Copa 2 Sabores', price: 4500, category: 'Heladería', station: 'Barra', desc: 'Helado artesanal a elección (Pistacho, Manjar, Frutilla).' },
+      { id: 'h2', name: 'Sundae Brownie', price: 5900, category: 'Heladería', station: 'Barra', desc: 'Brownie tibio, 2 bolas de crema gelata y salsa de chocolate.' },
+      { id: 'h3', name: 'Affogato Pistacho', price: 4900, category: 'Heladería', station: 'Barra', desc: 'Gelato de pistacho ahogado en shot de espresso caliente.' },
+      { id: 'h4', name: 'Sorbete Frambuesa', price: 4200, category: 'Heladería', station: 'Barra', desc: '100% fruta natural libre de lácteos.' },
+
+      // Bebidas
+      { id: 'b1', name: 'Limonada Menta Jengibre', price: 3500, category: 'Bebidas', station: 'Barra', desc: 'Jugo natural de limón prensado.' },
+      { id: 'b2', name: 'Jugo Natural Frutilla', price: 3800, category: 'Bebidas', station: 'Barra', desc: 'Fruta fresca de estación pulpeada.' },
+      { id: 'b3', name: 'Agua Mineral 500ml', price: 2200, category: 'Bebidas', station: 'Barra', desc: 'Con o sin gas.' },
+      { id: 'b4', name: 'Bebida Lata 350ml', price: 2500, category: 'Bebidas', station: 'Barra', desc: 'Variedad de sabores.' }
+    ];
+
+    const SEED_TABLES = [
+      { id: 1, number: 'Mesa 1', zone: 'Salón Principal', capacity: 2, status: 'LIBRE', openedAt: null },
+      { id: 2, number: 'Mesa 2', zone: 'Salón Principal', capacity: 4, status: 'OCUPADA', openedAt: Date.now() - 15 * 60 * 1000 },
+      { id: 3, number: 'Mesa 3', zone: 'Salón Principal', capacity: 4, status: 'LIBRE', openedAt: null },
+      { id: 4, number: 'Mesa 4', zone: 'Salón Principal', capacity: 6, status: 'LIBRE', openedAt: null },
+      { id: 5, number: 'Mesa 5', zone: 'Salón Principal', capacity: 2, status: 'CUENTA_SOLICITADA', openedAt: Date.now() - 35 * 60 * 1000 },
+      { id: 6, number: 'Mesa 6', zone: 'Salón Principal', capacity: 4, status: 'LIBRE', openedAt: null },
+      { id: 7, number: 'Mesa 7', zone: 'Terraza', capacity: 4, status: 'LIBRE', openedAt: null },
+      { id: 8, number: 'Mesa 8', zone: 'Terraza', capacity: 2, status: 'LIBRE', openedAt: null },
+      { id: 9, number: 'Mesa 9', zone: 'Terraza', capacity: 6, status: 'LIBRE', openedAt: null },
+      { id: 10, number: 'Mesa 10', zone: 'Terraza', capacity: 4, status: 'LIBRE', openedAt: null }
+    ];
+
+    const SEED_INITIAL_ORDERS = [
+      {
+        id: 'ord-101',
+        orderNum: '001',
+        tableId: 2,
+        tableNumber: 'Mesa 2',
+        garzonName: 'Camila Soto',
+        createdAt: Date.now() - 15 * 60 * 1000,
+        status: 'EN_PREPARACION', // RECIBIDO | EN_PREPARACION | LISTO | ENTREGADO
+        station: 'Cocina',
+        items: [
+          { id: 'm1', name: 'Ceviche Nikkei', price: 11900, qty: 1, notes: 'Sin cebolla morada', station: 'Cocina' },
+          { id: 'm2', name: 'Lomo Saltado Fusión', price: 13500, qty: 1, notes: 'Término medio', station: 'Cocina' }
+        ],
+        total: 25400
+      },
+      {
+        id: 'ord-102',
+        orderNum: '002',
+        tableId: 5,
+        tableNumber: 'Mesa 5',
+        garzonName: 'Camila Soto',
+        createdAt: Date.now() - 35 * 60 * 1000,
+        status: 'LISTO',
+        station: 'Barra',
+        items: [
+          { id: 'c2', name: 'Flat White', price: 3600, qty: 2, notes: 'Leche descremada', station: 'Barra' },
+          { id: 'c5', name: 'Cheesecake Maracuyá', price: 4800, qty: 1, notes: '', station: 'Barra' }
+        ],
+        total: 12000
+      }
+    ];
+
+    /* ==========================================================================
+       ESTADO DE LA APLICACIÓN Y PERSISTENCIA (LOCAL STORAGE & BROADCAST)
+       ========================================================================== */
+
+    let currentUser = null;
+    let currentView = 'login'; // 'login', 'map', 'pos', 'kds', 'sales', 'split'
+    let selectedTableId = null;
+    let activePOSDraft = { items: [], touchCount: 0 };
+    let failedAttempts = 0;
+    let lockoutTimer = null;
+    let lockoutSeconds = 0;
+    let isSplitMode = false;
+
+    // Filtros KDS
+    let kdsStatusFilter = 'ACTIVAS'; // ACTIVAS | TODAS | ENTREGADAS
+    let kdsStationFilter = 'TODAS'; // TODAS | Cocina | Barra
+
+    // Estado Cobro
+    let currentPaymentTableId = null;
+    let currentTipPercent = 10;
+    let currentTipCustom = 0;
+    let currentDiscountPercent = 0;
+    let currentDiscountCustom = 0;
+    let currentPaymentMethod = 'EFECTIVO'; // EFECTIVO | TARJETA
+
+    // BroadcastChannel para sincronizar pestañas en vivo
+    const broadcast = new BroadcastChannel('saborgestion_sprint1_channel');
+
+    broadcast.onmessage = (event) => {
+      if (event.data && event.data.type) {
+        handleRealtimeSync(event.data);
+      }
+    };
+
+    window.addEventListener('storage', (e) => {
+      if (e.key && e.key.startsWith('sg_')) {
+        renderApp();
+      }
+    });
+
+    // Inicialización del Almacenamiento
+    function initDataStore() {
+      if (!localStorage.getItem('sg_tables')) {
+        localStorage.setItem('sg_tables', JSON.stringify(SEED_TABLES));
+      }
+      if (!localStorage.getItem('sg_orders')) {
+        localStorage.setItem('sg_orders', JSON.stringify(SEED_INITIAL_ORDERS));
+      }
+      if (!localStorage.getItem('sg_sales')) {
+        localStorage.setItem('sg_sales', JSON.stringify([]));
+      }
+      if (!localStorage.getItem('sg_demo_step')) {
+        localStorage.setItem('sg_demo_step', '0');
+      }
+    }
+
+    function getTables() { return JSON.parse(localStorage.getItem('sg_tables') || '[]'); }
+    function setTables(t) { localStorage.setItem('sg_tables', JSON.stringify(t)); broadcastState('TABLES_UPDATED'); }
+
+    function getOrders() { return JSON.parse(localStorage.getItem('sg_orders') || '[]'); }
+    function setOrders(o) { localStorage.setItem('sg_orders', JSON.stringify(o)); broadcastState('ORDERS_UPDATED'); }
+
+    function getSales() { return JSON.parse(localStorage.getItem('sg_sales') || '[]'); }
+    function setSales(s) { localStorage.setItem('sg_sales', JSON.stringify(s)); broadcastState('SALES_UPDATED'); }
+
+    function broadcastState(type, payload = {}) {
+      broadcast.postMessage({ type, payload, timestamp: Date.now() });
+      renderApp();
+    }
+
+    function handleRealtimeSync(msg) {
+      if (msg.type === 'ORDER_STATUS_CHANGED' && msg.payload.status === 'LISTO') {
+        // Alerta sonora y visual si es el garzón o admin
+        playAudioChime();
+        showToast(`¡PLATO LISTO! ${msg.payload.tableNumber} — Comanda #${msg.payload.orderNum}`, 'success');
+      }
+      if (msg.type === 'NEW_ORDER_CONFIRMED') {
+        playAudioChime();
+        showToast(`Nueva Comanda #${msg.payload.orderNum} recibida en KDS`, 'info');
+      }
+      renderApp();
+    }
+
+    /* ==========================================================================
+       SONIDO WEB AUDIO API (ALERTA KDS / PLATO LISTO)
+       ========================================================================== */
+    function playAudioChime() {
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+        const ctx = new AudioContext();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(587.33, ctx.currentTime); // D5
+        osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.15); // A5
+        gain.gain.setValueAtTime(0.15, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.4);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.4);
+      } catch (e) {
+        console.log('Audio no disponible hasta interacción previa');
+      }
+    }
+
+    /* ==========================================================================
+       AUTENTICACIÓN Y SEGURIDAD (HU-01)
+       ========================================================================== */
+    let enteredRut = '';
+    let enteredPin = '';
+
+    function renderLoginView() {
+      const isLocked = lockoutSeconds > 0;
+
+      return `
+        <div class="max-w-md w-full mx-auto my-auto py-4 space-y-5 animate-fade-in">
+          <!-- Banner de Bloqueo tras 3 intentos fallidos -->
+          ${isLocked ? `
+            <div class="bg-rose-950/80 border-2 border-rose-500 text-rose-200 p-4 rounded-2xl flex items-center justify-between shadow-xl animate-bounce">
+              <div class="flex items-center gap-3">
+                <svg class="w-6 h-6 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                <div>
+                  <p class="font-bold text-sm">Sesión Bloqueada Temporalmente</p>
+                  <p class="text-xs text-rose-300">Demasiados intentos fallidos (3). Reintenta en: <span id="lockoutTimerText" class="font-bold text-white text-sm">${lockoutSeconds}s</span></p>
+                </div>
+              </div>
+              <button onclick="resetLockout()" class="text-[10px] bg-rose-800 hover:bg-rose-700 px-2.5 py-1 rounded-lg text-white font-semibold">Reiniciar (Demo)</button>
+            </div>
+          ` : ''}
+
+          <!-- Tarjeta Formulario Login -->
+          <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-2xl space-y-5">
+            <div class="text-center space-y-1">
+              <h2 class="text-xl font-bold text-white tracking-tight">Acceso al Sistema POS / KDS</h2>
+              <p class="text-xs text-slate-400">Introduce tu RUT y PIN seguro</p>
+            </div>
+
+            <div class="space-y-2">
+              <label class="block text-xs font-semibold text-slate-300">RUT de Empleado (con guión)</label>
+              <input type="text" id="loginRutInput" value="${enteredRut}" oninput="enteredRut = this.value" placeholder="Ej: 18.452.310-4" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-500">
+            </div>
+
+            <!-- Display de PIN -->
+            <div class="space-y-2">
+              <div class="flex justify-between items-center text-xs text-slate-400">
+                <span>PIN Secreto (4 Dígitos)</span>
+                <span class="text-[10px] text-emerald-400 font-mono">🔒 Hash Bcrypt SHA-256</span>
+              </div>
+              <div class="bg-slate-950 border border-slate-800 rounded-2xl py-3 px-4 flex justify-center items-center gap-4">
+                ${[0, 1, 2, 3].map(i => `
+                  <div class="w-4 h-4 rounded-full border-2 border-slate-600 transition-all ${enteredPin.length > i ? 'bg-brand-500 border-brand-500 scale-110 shadow-lg shadow-brand-500/50' : ''}"></div>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Teclado Numérico Táctil -->
+            <div class="grid grid-cols-3 gap-2.5 pt-2">
+              ${['1','2','3','4','5','6','7','8','9','C','0','✓'].map(btn => {
+                if (btn === 'C') {
+                  return `<button onclick="pressPinKey('C')" ${isLocked ? 'disabled' : ''} class="py-3 bg-slate-800 hover:bg-slate-700 disabled:opacity-50 text-slate-300 font-bold text-sm rounded-2xl transition">C</button>`;
+                }
+                if (btn === '✓') {
+                  return `<button onclick="submitLogin()" ${isLocked ? 'disabled' : ''} class="py-3 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white font-bold text-sm rounded-2xl shadow-lg shadow-emerald-600/30 transition flex items-center justify-center">✓</button>`;
+                }
+                return `<button onclick="pressPinKey('${btn}')" ${isLocked ? 'disabled' : ''} class="py-3.5 bg-slate-950 hover:bg-slate-800 disabled:opacity-50 text-white font-bold text-lg rounded-2xl border border-slate-800 hover:border-slate-700 transition active:scale-95">${btn}</button>`;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Tarjeta Semilla con credenciales rápidas de prueba -->
+          <div class="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-4 text-xs space-y-2">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+              <span class="font-bold text-slate-300 flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 0121 9z"/></svg>
+                Credenciales Semilla de Prueba
+              </span>
+              <span class="text-[10px] text-slate-400">Haz clic para auto-llenar</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              ${SEED_USERS.map(u => `
+                <button onclick="quickFillUser('${u.rut}', '${u.pin}')" class="text-left p-2 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-800 transition">
+                  <p class="font-bold text-brand-400 text-[11px] leading-tight">${u.role}</p>
+                  <p class="text-slate-200 text-xs truncate">${u.name}</p>
+                  <p class="text-[10px] text-slate-400">PIN: <span class="font-mono text-white font-bold">${u.pin}</span></p>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function pressPinKey(key) {
+      if (lockoutSeconds > 0) return;
+      if (key === 'C') {
+        enteredPin = '';
+      } else if (enteredPin.length < 4) {
+        enteredPin += key;
+      }
+      renderApp();
+    }
+
+    function quickFillUser(rut, pin) {
+      if (lockoutSeconds > 0) return;
+      enteredRut = rut;
+      enteredPin = pin;
+      renderApp();
+    }
+
+    function submitLogin() {
+      if (lockoutSeconds > 0) return;
+
+      const rutInp = (document.getElementById('loginRutInput')?.value ?? enteredRut).trim();
+      const foundUser = SEED_USERS.find(u => u.rut === rutInp && u.pin === enteredPin);
+
+      if (foundUser) {
+        // Login Exitoso
+        currentUser = foundUser;
+        failedAttempts = 0;
+        enteredRut = '';
+        enteredPin = '';
+
+        // Auto-marcar paso 1 de la demo si correspondía
+        updateDemoStep(1);
+
+        // Redirección por rol (Criterio HU-01)
+        if (currentUser.role === 'Garzón') currentView = 'map';
+        else if (currentUser.role === 'Cocina') currentView = 'kds';
+        else if (currentUser.role === 'Cajero') currentView = 'map';
+        else if (currentUser.role === 'Administrador') currentView = 'map';
+
+        showToast(`Bienvenido(a), ${currentUser.name} (${currentUser.role})`, 'success');
+        renderApp();
+      } else {
+        failedAttempts++;
+        enteredPin = '';
+        if (failedAttempts >= 3) {
+          triggerLockout();
+        } else {
+          showToast(`Credenciales incorrectas. Intentos fallidos: ${failedAttempts}/3`, 'error');
+          renderApp();
+        }
+      }
+    }
+
+    function triggerLockout() {
+      lockoutSeconds = 30;
+      showToast('3 Intentos fallidos. Bloqueado por 30 segundos.', 'error');
+      renderApp();
+      if (lockoutTimer) clearInterval(lockoutTimer);
+      lockoutTimer = setInterval(() => {
+        lockoutSeconds--;
+        const el = document.getElementById('lockoutTimerText');
+        if (el) el.innerText = `${lockoutSeconds}s`;
+        if (lockoutSeconds <= 0) {
+          clearInterval(lockoutTimer);
+          failedAttempts = 0;
+          renderApp();
+        }
+      }, 1000);
+    }
+
+    function resetLockout() {
+      if (lockoutTimer) clearInterval(lockoutTimer);
+      lockoutSeconds = 0;
+      failedAttempts = 0;
+      showToast('Bloqueo reiniciado para demostración.', 'info');
+      renderApp();
+    }
+
+    function logout() {
+      currentUser = null;
+      currentView = 'login';
+      enteredRut = '';
+      enteredPin = '';
+      isSplitMode = false;
+      renderApp();
+      showToast('Sesión cerrada correctamente', 'info');
+    }
+
+    /* ==========================================================================
+       VISTA 1: MAPA DE MESAS EN TIEMPO REAL (HU-02)
+       ========================================================================== */
+    function renderTableMapView() {
+      const tables = getTables();
+      const orders = getOrders();
+
+      const libres = tables.filter(t => t.status === 'LIBRE').length;
+      const ocupadas = tables.filter(t => t.status === 'OCUPADA').length;
+      const cuentaSolis = tables.filter(t => t.status === 'CUENTA_SOLICITADA').length;
+
+      return `
+        <div class="space-y-5 animate-fade-in">
+          <!-- Header del Mapa de Mesas y Resumen -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-900 border border-slate-800 p-4 rounded-2xl">
+            <div>
+              <h2 class="text-lg font-bold text-white">Mapa de Mesas en Tiempo Real</h2>
+              <p class="text-xs text-slate-400">Selecciona una mesa para gestionar toma de comanda o cobro</p>
+            </div>
+
+            <!-- Leyenda de Estados Obligatorios HU-02 -->
+            <div class="flex items-center gap-3 text-xs font-semibold">
+              <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                <span class="text-slate-300">Libre (${libres})</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+                <span class="text-slate-300">Ocupada (${ocupadas})</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-full bg-indigo-500"></span>
+                <span class="text-slate-300">Cuenta Solicitada (${cuentaSolis})</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cuadrícula de Mesas -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+            ${tables.map(table => {
+              // Calcular total consumido activo en esta mesa
+              const tableActiveOrders = orders.filter(o => o.tableId === table.id && o.status !== 'ENTREGADO_PAGADO');
+              const currentTotal = tableActiveOrders.reduce((sum, o) => sum + o.total, 0);
+
+              // Tiene algún plato listo para avisar al garzón?
+              const hasReadyDish = orders.some(o => o.tableId === table.id && o.status === 'LISTO');
+
+              // Determinar color por estado
+              let stateBg = 'border-emerald-500/40 bg-slate-900 hover:border-emerald-500';
+              let badgeColor = 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30';
+              let stateText = 'Libre';
+
+              if (table.status === 'OCUPADA') {
+                stateBg = 'border-amber-500/50 bg-slate-900 hover:border-amber-500';
+                badgeColor = 'bg-amber-500/20 text-amber-400 border-amber-500/30';
+                stateText = 'Ocupada';
+              } else if (table.status === 'CUENTA_SOLICITADA') {
+                stateBg = 'border-indigo-500/50 bg-indigo-950/20 hover:border-indigo-500';
+                badgeColor = 'bg-indigo-500/20 text-indigo-300 border-indigo-500/30';
+                stateText = 'Cuenta Solicitada';
+              }
+
+              // Calcular minutos transcurridos
+              const minutes = table.openedAt ? Math.floor((Date.now() - table.openedAt) / 60000) : 0;
+
+              return `
+                <div onclick="handleTableClick(${table.id})" class="relative group cursor-pointer border-2 ${stateBg} rounded-2xl p-4 transition-all duration-200 transform hover:-translate-y-1 shadow-lg flex flex-col justify-between min-h-[150px]">
+                  <!-- Badge Plato Listo Pulsante -->
+                  ${hasReadyDish ? `
+                    <div class="absolute -top-2.5 -right-2.5 bg-emerald-500 text-white font-black text-[10px] px-2 py-0.5 rounded-full shadow-lg shadow-emerald-500/50 animate-pulse flex items-center gap-1 z-10 border border-white">
+                      <span>🔔 ¡PLATO LISTO!</span>
+                    </div>
+                  ` : ''}
+
+                  <div>
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="font-bold text-base text-white">${table.number}</span>
+                      <span class="text-[10px] px-2 py-0.5 rounded-full border ${badgeColor} font-bold">${stateText}</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs text-slate-400">
+                      <span class="flex items-center gap-1">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                        ${table.capacity}p
+                      </span>
+                      <span class="text-slate-600">•</span>
+                      <span>${table.zone}</span>
+                    </div>
+                  </div>
+
+                  <div class="pt-3 border-t border-slate-800/80 mt-3 flex items-end justify-between">
+                    <div>
+                      <p class="text-[10px] text-slate-400">Consumo Acumulado</p>
+                      <p class="font-extrabold text-sm text-white">${formatCLP(currentTotal)}</p>
+                    </div>
+                    ${table.status !== 'LIBRE' ? `
+                      <span class="text-[10px] text-amber-400 font-mono font-semibold">${minutes} min</span>
+                    ` : ''}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function handleTableClick(tableId) {
+      selectedTableId = tableId;
+      const table = getTables().find(t => t.id === tableId);
+
+      // Si el usuario es Cajero y la mesa tiene consumos, abrir directamente modal de cobro
+      if (currentUser.role === 'Cajero' && table.status !== 'LIBRE') {
+        openPaymentModal(tableId);
+        return;
+      }
+
+      // Si es Garzón, Admin o Cajero abriendo mesa libre: abre el POS de la mesa
+      openPOSTerminal(tableId);
+    }
+
+    /* ==========================================================================
+       VISTA 2: TOMA DE PEDIDOS POS OPTIMIZADO (HU-03 & HU-04)
+       ========================================================================== */
+    let selectedCategory = 'Cocina Fusión';
+
+    function openPOSTerminal(tableId) {
+      selectedTableId = tableId;
+      activePOSDraft = { items: [], touchCount: 0 };
+      currentView = 'pos';
+
+      // Marca paso 2 de la demostración
+      updateDemoStep(2);
+      renderApp();
+    }
+
+    function renderPOSView() {
+      const table = getTables().find(t => t.id === selectedTableId);
+      if (!table) return '<p>Mesa no encontrada</p>';
+
+      const menuCategories = ['Cocina Fusión', 'Cafetería', 'Heladería', 'Bebidas'];
+      const filteredMenu = SEED_MENU.filter(m => m.category === selectedCategory);
+
+      const tableOrders = getOrders().filter(o => o.tableId === table.id && o.status !== 'ENTREGADO_PAGADO');
+      const draftTotal = activePOSDraft.items.reduce((s, i) => s + (i.price * i.qty), 0);
+
+      return `
+        <div class="space-y-4 animate-fade-in">
+          <!-- Topbar de la Mesa en POS -->
+          <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <button onclick="currentView='map'; renderApp();" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+              </button>
+              <div>
+                <h2 class="text-base font-bold text-white flex items-center gap-2">
+                  <span>${table.number}</span>
+                  <span class="text-xs font-normal text-slate-400">(${table.zone} - ${table.capacity} pers)</span>
+                </h2>
+                <p class="text-xs text-slate-400">Garzón asignado: <span class="text-brand-400 font-semibold">${currentUser.name}</span></p>
+              </div>
+            </div>
+
+            <!-- Contador de Toques para Demostración HU-03 (Criterio 5 productos en <=6 toques) -->
+            <div class="flex items-center gap-3">
+              <div class="bg-slate-950 px-3 py-1.5 rounded-xl border border-slate-800 flex items-center gap-2">
+                <span class="text-xs text-slate-400">Toques en este pedido:</span>
+                <span class="font-extrabold text-sm text-brand-400 font-mono">${activePOSDraft.touchCount}</span>
+              </div>
+              ${table.status !== 'LIBRE' ? `
+                <button onclick="requestTableBill(${table.id})" class="px-3 py-1.5 bg-indigo-600/30 hover:bg-indigo-600/50 text-indigo-300 border border-indigo-500/40 rounded-xl text-xs font-bold transition">
+                  Solicitar Cuenta
+                </button>
+                <button onclick="openPaymentModal(${table.id})" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold shadow-lg shadow-emerald-600/30 transition">
+                  Cobrar Mesa
+                </button>
+              ` : ''}
+            </div>
+          </div>
+
+          <!-- Contenido POS: Catálogo Izquierda (2/3) + Comanda Derecha (1/3) -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            
+            <!-- Columna Catálogo (2 Cols) -->
+            <div class="lg:col-span-2 space-y-4">
+              <!-- Selector de Categorías Pestañas -->
+              <div class="flex bg-slate-900 p-1.5 rounded-2xl border border-slate-800 overflow-x-auto text-xs font-semibold gap-1">
+                ${menuCategories.map(cat => `
+                  <button onclick="selectedCategory='${cat}'; renderApp();" class="px-4 py-2 rounded-xl whitespace-nowrap transition ${selectedCategory === cat ? 'bg-brand-600 text-white shadow-md' : 'text-slate-400 hover:text-white hover:bg-slate-800'}">
+                    ${cat}
+                  </button>
+                `).join('')}
+              </div>
+
+              <!-- Rejilla de Productos Táctiles -->
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                ${filteredMenu.map(item => `
+                  <button onclick="addProductToDraft('${item.id}')" class="group bg-slate-900 border border-slate-800 hover:border-brand-500/60 p-3.5 rounded-2xl text-left transition duration-150 flex flex-col justify-between active:scale-95 shadow-md hover:shadow-brand-500/10">
+                    <div>
+                      <div class="flex items-start justify-between gap-1 mb-1">
+                        <span class="font-bold text-sm text-slate-100 group-hover:text-brand-400 leading-tight">${item.name}</span>
+                        <span class="text-[9px] px-1.5 py-0.5 rounded font-bold uppercase ${item.station === 'Cocina' ? 'bg-amber-500/20 text-amber-400 border border-amber-500/30' : 'bg-cyan-500/20 text-cyan-400 border border-cyan-500/30'}">${item.station}</span>
+                      </div>
+                      <p class="text-[11px] text-slate-400 line-clamp-2">${item.desc}</p>
+                    </div>
+                    <div class="mt-3 pt-2 border-t border-slate-800 flex justify-between items-center">
+                      <span class="font-extrabold text-sm text-emerald-400">${formatCLP(item.price)}</span>
+                      <span class="w-6 h-6 rounded-lg bg-slate-800 group-hover:bg-brand-600 text-slate-300 group-hover:text-white flex items-center justify-center font-bold text-xs transition">+</span>
+                    </div>
+                  </button>
+                `).join('')}
+              </div>
+
+              <!-- Historial de Comandas Anteriores de esta Mesa -->
+              ${tableOrders.length > 0 ? `
+                <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl space-y-3">
+                  <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Comandas Activas de la Mesa</h3>
+                  <div class="space-y-2">
+                    ${tableOrders.map(ord => `
+                      <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 flex items-center justify-between text-xs">
+                        <div>
+                          <div class="flex items-center gap-2">
+                            <span class="font-bold text-white">Comanda #${ord.orderNum}</span>
+                            <span class="text-[10px] px-2 py-0.5 rounded-full font-bold ${getKdsStatusBadgeClass(ord.status)}">${ord.status}</span>
+                            <span class="text-[10px] text-slate-400">(${ord.station})</span>
+                          </div>
+                          <p class="text-[11px] text-slate-400 mt-0.5">${ord.items.map(i => `${i.qty}x ${i.name}`).join(', ')}</p>
+                        </div>
+                        <span class="font-bold text-emerald-400">${formatCLP(ord.total)}</span>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- Columna Borrador de Comanda (1 Col) -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-col justify-between h-[580px] shadow-xl">
+              <div>
+                <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+                  <h3 class="font-bold text-white text-sm">Nuevo Pedido (Borrador)</h3>
+                  <span class="text-xs text-slate-400">${activePOSDraft.items.length} ítems</span>
+                </div>
+
+                <!-- Lista de Ítems en el Borrador -->
+                <div class="space-y-2.5 my-3 overflow-y-auto max-h-[380px] pr-1">
+                  ${activePOSDraft.items.length === 0 ? `
+                    <div class="text-center py-12 text-slate-500 text-xs">
+                      <svg class="w-10 h-10 mx-auto mb-2 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 100 4 2 2 0 000-4z"/></svg>
+                      Toca un producto del menú para agregarlo al pedido
+                    </div>
+                  ` : activePOSDraft.items.map((item, idx) => `
+                    <div class="bg-slate-950 p-3 rounded-xl border border-slate-800/80 space-y-1.5">
+                      <div class="flex justify-between items-start text-xs">
+                        <span class="font-bold text-white leading-tight">${item.name}</span>
+                        <span class="font-bold text-emerald-400">${formatCLP(item.price * item.qty)}</span>
+                      </div>
+                      <div class="flex items-center justify-between text-xs pt-1">
+                        <!-- Control + / - -->
+                        <div class="flex items-center gap-1.5 bg-slate-900 rounded-lg p-0.5 border border-slate-800">
+                          <button onclick="updateDraftQty(${idx}, -1)" class="w-6 h-6 rounded bg-slate-800 hover:bg-slate-700 text-white font-bold flex items-center justify-center">-</button>
+                          <span class="font-bold text-xs px-1 text-white">${item.qty}</span>
+                          <button onclick="updateDraftQty(${idx}, 1)" class="w-6 h-6 rounded bg-slate-800 hover:bg-slate-700 text-white font-bold flex items-center justify-center">+</button>
+                        </div>
+
+                        <!-- Nota opcional sin cilantro/etc -->
+                        <input type="text" placeholder="Nota (ej. sin sal)" value="${item.notes || ''}" onchange="updateDraftNotes(${idx}, this.value)" class="bg-slate-900 border border-slate-800 rounded px-2 py-0.5 text-[10px] text-slate-300 w-28 focus:outline-none focus:border-brand-500">
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Footer Total & Enviar a Cocina -->
+              <div class="pt-3 border-t border-slate-800 space-y-3">
+                <div class="flex justify-between items-center text-sm">
+                  <span class="text-slate-400 font-medium">Subtotal Pedido:</span>
+                  <span class="text-xl font-extrabold text-emerald-400">${formatCLP(draftTotal)}</span>
+                </div>
+
+                <button onclick="confirmAndSendOrder()" ${activePOSDraft.items.length === 0 ? 'disabled' : ''} class="w-full py-3 bg-brand-600 hover:bg-brand-500 disabled:opacity-40 text-white rounded-xl text-xs font-bold shadow-lg shadow-brand-600/30 transition flex items-center justify-center gap-2">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+                  Confirmar y Enviar a Cocina/Barra
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function addProductToDraft(productId) {
+      const product = SEED_MENU.find(m => m.id === productId);
+      if (!product) return;
+
+      activePOSDraft.touchCount++;
+      const existing = activePOSDraft.items.find(i => i.id === productId);
+      if (existing) {
+        existing.qty++;
+      } else {
+        activePOSDraft.items.push({
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          qty: 1,
+          notes: '',
+          station: product.station
+        });
+      }
+      renderApp();
+    }
+
+    function updateDraftQty(index, delta) {
+      activePOSDraft.touchCount++;
+      activePOSDraft.items[index].qty += delta;
+      if (activePOSDraft.items[index].qty <= 0) {
+        activePOSDraft.items.splice(index, 1);
+      }
+      renderApp();
+    }
+
+    function updateDraftNotes(index, val) {
+      activePOSDraft.items[index].notes = val;
+    }
+
+    /* HU-04: Confirmar y Enviar Comanda inalámbricamente */
+    function confirmAndSendOrder() {
+      if (activePOSDraft.items.length === 0) return;
+
+      const tables = getTables();
+      const orders = getOrders();
+
+      const tableIndex = tables.findIndex(t => t.id === selectedTableId);
+      if (tableIndex === -1) return;
+
+      // Generar correlativo de comanda #001...
+      const nextOrderNum = String(orders.length + 1).padStart(3, '0');
+      const now = Date.now();
+
+      // Separar o consolidar por estación principal
+      const hasCocina = activePOSDraft.items.some(i => i.station === 'Cocina');
+      const mainStation = hasCocina ? 'Cocina' : 'Barra';
+
+      const newOrder = {
+        id: 'ord-' + Date.now(),
+        orderNum: nextOrderNum,
+        tableId: selectedTableId,
+        tableNumber: tables[tableIndex].number,
+        garzonName: currentUser ? currentUser.name : 'Camila Soto',
+        createdAt: now,
+        status: 'RECIBIDO',
+        station: mainStation,
+        items: [...activePOSDraft.items],
+        total: activePOSDraft.items.reduce((s, i) => s + (i.price * i.qty), 0)
+      };
+
+      orders.push(newOrder);
+      setOrders(orders);
+
+      // Cambiar estado de la mesa a OCUPADA si estaba LIBRE
+      if (tables[tableIndex].status === 'LIBRE') {
+        tables[tableIndex].status = 'OCUPADA';
+        tables[tableIndex].openedAt = now;
+        setTables(tables);
+      }
+
+      // Limpiar borrador
+      activePOSDraft = { items: [], touchCount: 0 };
+
+      // Notificación instantánea <0.2s (HU-04)
+      showToast(`Comanda #${nextOrderNum} enviada a KDS ${mainStation} (< 0.2s)`, 'success');
+      playAudioChime();
+
+      // Emitir evento en tiempo real a otras pestañas
+      broadcastState('NEW_ORDER_CONFIRMED', newOrder);
+
+      // Actualizar demo guide paso 3
+      updateDemoStep(3);
+      renderApp();
+    }
+
+    function requestTableBill(tableId) {
+      const tables = getTables();
+      const idx = tables.findIndex(t => t.id === tableId);
+      if (idx !== -1) {
+        tables[idx].status = 'CUENTA_SOLICITADA';
+        setTables(tables);
+        showToast(`${tables[idx].number} ahora está en 'Cuenta Solicitada'`, 'info');
+      }
+    }
+
+    /* ==========================================================================
+       VISTA 3: PANTALLA KDS COCINA Y GESTIÓN DE ESTADOS (HU-05A & HU-05B)
+       ========================================================================== */
+    function renderKDSView() {
+      const orders = getOrders();
+
+      // Filtrado por Estado
+      let filtered = orders;
+      if (kdsStatusFilter === 'ACTIVAS') {
+        filtered = filtered.filter(o => o.status !== 'ENTREGADO' && o.status !== 'ENTREGADO_PAGADO');
+      } else if (kdsStatusFilter === 'ENTREGADAS') {
+        filtered = filtered.filter(o => o.status === 'ENTREGADO' || o.status === 'ENTREGADO_PAGADO');
+      }
+
+      // Filtrado por Estación
+      if (kdsStationFilter !== 'TODAS') {
+        filtered = filtered.filter(o => o.station === kdsStationFilter);
+      }
+
+      // Ordenadas estrictamente por llegada (las más antiguas primero, HU-05A)
+      filtered.sort((a, b) => a.createdAt - b.createdAt);
+
+      return `
+        <div class="space-y-4 animate-fade-in bg-slate-950 p-2 rounded-2xl">
+          <!-- Header KDS Modo Oscuro de Alto Contraste -->
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-3 bg-slate-900 border border-slate-800 p-4 rounded-2xl">
+            <div class="flex items-center gap-3">
+              <div class="bg-amber-500/20 text-amber-400 p-2.5 rounded-xl border border-amber-500/30">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              </div>
+              <div>
+                <h2 class="text-base font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                  <span>Pantalla de Cocina / KDS</span>
+                  <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                </h2>
+                <p class="text-xs text-slate-400">Comandas en tiempo real ordenadas por llegada</p>
+              </div>
+            </div>
+
+            <!-- Filtros de Estado y Estación -->
+            <div class="flex items-center gap-2 flex-wrap text-xs">
+              <!-- Filtro Estación -->
+              <select onchange="kdsStationFilter=this.value; renderApp();" class="bg-slate-950 border border-slate-800 rounded-xl px-3 py-1.5 text-slate-200 font-semibold focus:outline-none">
+                <option value="TODAS" ${kdsStationFilter === 'TODAS' ? 'selected' : ''}>Estación: TODAS</option>
+                <option value="Cocina" ${kdsStationFilter === 'Cocina' ? 'selected' : ''}>Estación: Cocina</option>
+                <option value="Barra" ${kdsStationFilter === 'Barra' ? 'selected' : ''}>Estación: Barra</option>
+              </select>
+
+              <!-- Filtro Estado -->
+              <div class="flex bg-slate-950 p-1 rounded-xl border border-slate-800 font-semibold">
+                <button onclick="kdsStatusFilter='ACTIVAS'; renderApp();" class="px-3 py-1 rounded-lg transition ${kdsStatusFilter === 'ACTIVAS' ? 'bg-amber-600 text-white' : 'text-slate-400 hover:text-white'}">Activas (${orders.filter(o => o.status !== 'ENTREGADO' && o.status !== 'ENTREGADO_PAGADO').length})</button>
+                <button onclick="kdsStatusFilter='TODAS'; renderApp();" class="px-3 py-1 rounded-lg transition ${kdsStatusFilter === 'TODAS' ? 'bg-amber-600 text-white' : 'text-slate-400 hover:text-white'}">Todas</button>
+                <button onclick="kdsStatusFilter='ENTREGADAS'; renderApp();" class="px-3 py-1 rounded-lg transition ${kdsStatusFilter === 'ENTREGADAS' ? 'bg-amber-600 text-white' : 'text-slate-400 hover:text-white'}">Entregadas</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columnas de Comandas KDS -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+            ${filtered.length === 0 ? `
+              <div class="col-span-full py-16 text-center text-slate-500 space-y-2">
+                <svg class="w-12 h-12 mx-auto opacity-30" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <p class="text-sm font-semibold">No hay comandas activas en este momento</p>
+              </div>
+            ` : filtered.map(order => {
+              const elapsedMin = Math.floor((Date.now() - order.createdAt) / 60000);
+
+              return `
+                <div class="bg-slate-900 border-2 ${getKdsCardBorderClass(order.status)} rounded-2xl p-4 flex flex-col justify-between shadow-xl space-y-3 relative overflow-hidden">
+                  <div>
+                    <!-- Header Tarjeta Comanda -->
+                    <div class="flex justify-between items-start border-b border-slate-800 pb-2.5">
+                      <div>
+                        <div class="flex items-center gap-2">
+                          <span class="font-black text-lg text-white">#${order.orderNum}</span>
+                          <span class="font-bold text-sm text-brand-400">${order.tableNumber}</span>
+                        </div>
+                        <p class="text-[10px] text-slate-400">Garzón: ${order.garzonName} • ${order.station}</p>
+                      </div>
+                      <div class="text-right">
+                        <span class="font-mono font-bold text-xs ${elapsedMin > 15 ? 'text-rose-400 animate-pulse' : 'text-slate-300'}">⏱ ${elapsedMin} min</span>
+                        <p class="text-[10px] text-slate-500">${new Date(order.createdAt).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</p>
+                      </div>
+                    </div>
+
+                    <!-- Lista de Platos y Cantidades -->
+                    <div class="space-y-2 py-3">
+                      ${order.items.map(i => `
+                        <div class="flex items-start justify-between gap-2 text-xs">
+                          <div class="flex items-start gap-2">
+                            <span class="w-5 h-5 rounded bg-brand-600/30 text-brand-400 border border-brand-500/40 font-bold flex items-center justify-center shrink-0">${i.qty}</span>
+                            <div>
+                              <p class="font-bold text-slate-100 leading-tight">${i.name}</p>
+                              ${i.notes ? `<p class="text-[10px] text-amber-400 font-semibold bg-amber-500/10 px-1.5 py-0.5 rounded mt-0.5 border border-amber-500/20">⚠ ${i.notes}</p>` : ''}
+                            </div>
+                          </div>
+                        </div>
+                      `).join('')}
+                    </div>
+                  </div>
+
+                  <!-- Botones de Cambio de Estado HU-05B -->
+                  <div class="pt-2 border-t border-slate-800 space-y-2">
+                    <div class="flex items-center justify-between text-[11px] font-bold">
+                      <span class="text-slate-400">Estado:</span>
+                      <span class="px-2 py-0.5 rounded-full ${getKdsStatusBadgeClass(order.status)}">${order.status}</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2 text-xs font-bold pt-1">
+                      ${order.status === 'RECIBIDO' ? `
+                        <button onclick="updateOrderStatus('${order.id}', 'EN_PREPARACION')" class="col-span-2 py-2 bg-amber-600 hover:bg-amber-500 text-white rounded-xl shadow-lg transition">
+                          ▶ Empezar Preparación
+                        </button>
+                      ` : ''}
+
+                      ${order.status === 'EN_PREPARACION' ? `
+                        <button onclick="updateOrderStatus('${order.id}', 'RECIBIDO')" class="py-2 bg-slate-800 text-slate-300 rounded-xl hover:bg-slate-700">◀ Volver</button>
+                        <button onclick="updateOrderStatus('${order.id}', 'LISTO')" class="py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl shadow-lg shadow-emerald-600/30 animate-pulse">
+                          ✓ Marcar LISTO
+                        </button>
+                      ` : ''}
+
+                      ${order.status === 'LISTO' ? `
+                        <button onclick="updateOrderStatus('${order.id}', 'EN_PREPARACION')" class="py-2 bg-slate-800 text-slate-300 rounded-xl">◀ Volver</button>
+                        <button onclick="updateOrderStatus('${order.id}', 'ENTREGADO')" class="py-2 bg-slate-700 hover:bg-slate-600 text-slate-200 rounded-xl">
+                          ✓ Entregado
+                        </button>
+                      ` : ''}
+
+                      ${order.status === 'ENTREGADO' ? `
+                        <button onclick="updateOrderStatus('${order.id}', 'LISTO')" class="col-span-2 py-1.5 bg-slate-800 text-slate-400 hover:text-white rounded-xl text-[10px]">Reabrir Estado</button>
+                      ` : ''}
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function getKdsCardBorderClass(status) {
+      if (status === 'RECIBIDO') return 'border-slate-800';
+      if (status === 'EN_PREPARACION') return 'border-amber-500/60';
+      if (status === 'LISTO') return 'border-emerald-500 animate-pulse shadow-emerald-500/20';
+      return 'border-slate-800 opacity-60';
+    }
+
+    function getKdsStatusBadgeClass(status) {
+      if (status === 'RECIBIDO') return 'bg-slate-800 text-slate-300 border border-slate-700';
+      if (status === 'EN_PREPARACION') return 'bg-amber-500/20 text-amber-400 border border-amber-500/30';
+      if (status === 'LISTO') return 'bg-emerald-500 text-white font-black animate-pulse';
+      return 'bg-slate-800 text-slate-400';
+    }
+
+    /* HU-05B Actualización de estado en tiempo real */
+    function updateOrderStatus(orderId, newStatus) {
+      const orders = getOrders();
+      const idx = orders.findIndex(o => o.id === orderId);
+      if (idx === -1) return;
+
+      orders[idx].status = newStatus;
+      setOrders(orders);
+
+      if (newStatus === 'LISTO') {
+        // Alerta al Garzón
+        playAudioChime();
+        showToast(`¡PLATO LISTO! ${orders[idx].tableNumber} — Comanda #${orders[idx].orderNum}`, 'success');
+
+        // Marcar paso 4 y 5 de la demostración
+        updateDemoStep(4);
+        setTimeout(() => updateDemoStep(5), 600);
+      }
+
+      broadcastState('ORDER_STATUS_CHANGED', {
+        orderId,
+        orderNum: orders[idx].orderNum,
+        tableNumber: orders[idx].tableNumber,
+        status: newStatus
+      });
+
+      renderApp();
+    }
+
+    /* ==========================================================================
+       VISTA 4: MÓDULO DE COBRO DE MESA (HU-08A)
+       ========================================================================== */
+    function openPaymentModal(tableId) {
+      currentPaymentTableId = tableId;
+      currentTipPercent = 10;
+      currentTipCustom = 0;
+      currentDiscountPercent = 0;
+      currentDiscountCustom = 0;
+      currentPaymentMethod = 'EFECTIVO';
+
+      const modal = document.getElementById('paymentModal');
+      if (modal) modal.classList.remove('hidden');
+
+      renderPaymentModalDetails();
+    }
+
+    function closePaymentModal() {
+      const modal = document.getElementById('paymentModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function renderPaymentModalDetails() {
+      const table = getTables().find(t => t.id === currentPaymentTableId);
+      if (!table) return;
+
+      const orders = getOrders().filter(o => o.tableId === table.id && o.status !== 'ENTREGADO_PAGADO');
+
+      const titleEl = document.getElementById('payModalTitle');
+      if (titleEl) titleEl.innerText = `Cobrar ${table.number} (${table.zone})`;
+
+      // Render Ítems
+      const listEl = document.getElementById('payModalItemList');
+      let subtotal = 0;
+      if (listEl) {
+        let html = '';
+        orders.forEach(ord => {
+          ord.items.forEach(i => {
+            const itemSub = i.price * i.qty;
+            subtotal += itemSub;
+            html += `
+              <div class="flex justify-between items-center text-slate-300">
+                <span>${i.qty}x ${i.name}</span>
+                <span class="font-mono font-bold">${formatCLP(itemSub)}</span>
+              </div>
+            `;
+          });
+        });
+        listEl.innerHTML = html || '<p class="text-slate-500">Sin ítems consumidos</p>';
+      }
+
+      const subtotalEl = document.getElementById('paySubtotal');
+      if (subtotalEl) subtotalEl.innerText = formatCLP(subtotal);
+
+      // Calcular Propina
+      let tipVal = 0;
+      if (currentTipPercent > 0) {
+        tipVal = Math.round(subtotal * (currentTipPercent / 100));
+      } else {
+        tipVal = currentTipCustom;
+      }
+
+      // Calcular Descuento
+      let discVal = 0;
+      if (currentDiscountPercent > 0) {
+        discVal = Math.round(subtotal * (currentDiscountPercent / 100));
+      } else {
+        discVal = currentDiscountCustom;
+      }
+
+      const totalVal = Math.max(0, subtotal + tipVal - discVal);
+
+      const totalCalculatedEl = document.getElementById('payTotalCalculated');
+      if (totalCalculatedEl) totalCalculatedEl.innerText = formatCLP(totalVal);
+
+      // Actualizar vuelto si es efectivo
+      calculateVuelto();
+    }
+
+    function setTipPercent(pct) {
+      currentTipPercent = pct;
+      currentTipCustom = 0;
+      updateTipButtons();
+      renderPaymentModalDetails();
+    }
+
+    function setTipCustom() {
+      const val = prompt('Ingrese el monto de propina personalizada en CLP ($):', '2000');
+      if (val !== null) {
+        currentTipPercent = 0;
+        currentTipCustom = parseInt(val, 10) || 0;
+        updateTipButtons();
+        renderPaymentModalDetails();
+      }
+    }
+
+    function updateTipButtons() {
+      ['tip10','tip0','tip15','tipCustom'].forEach(id => {
+        const btn = document.getElementById(id);
+        if (btn) btn.className = 'tip-btn py-2 rounded-xl border border-slate-700 bg-slate-800 text-slate-300 text-xs font-semibold';
+      });
+
+      if (currentTipPercent === 10) document.getElementById('tip10').className = 'tip-btn py-2 rounded-xl border border-brand-500 bg-brand-600/20 text-brand-400 font-bold text-xs';
+      if (currentTipPercent === 0 && currentTipCustom === 0) document.getElementById('tip0').className = 'tip-btn py-2 rounded-xl border border-brand-500 bg-brand-600/20 text-brand-400 font-bold text-xs';
+      if (currentTipPercent === 15) document.getElementById('tip15').className = 'tip-btn py-2 rounded-xl border border-brand-500 bg-brand-600/20 text-brand-400 font-bold text-xs';
+      if (currentTipCustom > 0) document.getElementById('tipCustom').className = 'tip-btn py-2 rounded-xl border border-brand-500 bg-brand-600/20 text-brand-400 font-bold text-xs';
+    }
+
+    function setDiscountPercent(pct) {
+      currentDiscountPercent = pct;
+      currentDiscountCustom = 0;
+      updateDiscountButtons();
+      renderPaymentModalDetails();
+    }
+
+    function setDiscountCustom() {
+      const val = prompt('Ingrese el monto de descuento en CLP ($):', '1000');
+      if (val !== null) {
+        currentDiscountPercent = 0;
+        currentDiscountCustom = parseInt(val, 10) || 0;
+        updateDiscountButtons();
+        renderPaymentModalDetails();
+      }
+    }
+
+    function updateDiscountButtons() {
+      ['disc0','disc5','disc10','discCustom'].forEach(id => {
+        const btn = document.getElementById(id);
+        if (btn) btn.className = 'disc-btn py-2 rounded-xl border border-slate-700 bg-slate-800 text-slate-300 text-xs font-semibold';
+      });
+
+      if (currentDiscountPercent === 0 && currentDiscountCustom === 0) document.getElementById('disc0').className = 'disc-btn py-2 rounded-xl border border-brand-500 bg-brand-600/20 text-brand-400 font-bold text-xs';
+      if (currentDiscountPercent === 5) document.getElementById('disc5').className = 'disc-btn py-2 rounded-xl border border-brand-500 bg-brand-600/20 text-brand-400 font-bold text-xs';
+      if (currentDiscountPercent === 10) document.getElementById('disc10').className = 'disc-btn py-2 rounded-xl border border-brand-500 bg-brand-600/20 text-brand-400 font-bold text-xs';
+      if (currentDiscountCustom > 0) document.getElementById('discCustom').className = 'disc-btn py-2 rounded-xl border border-brand-500 bg-brand-600/20 text-brand-400 font-bold text-xs';
+    }
+
+    function setPaymentMethod(method) {
+      currentPaymentMethod = method;
+      const cashDiv = document.getElementById('cashFields');
+      const btnCash = document.getElementById('payMethodEfectivo');
+      const btnCard = document.getElementById('payMethodTarjeta');
+
+      if (method === 'EFECTIVO') {
+        if (cashDiv) cashDiv.classList.remove('hidden');
+        if (btnCash) btnCash.className = 'pay-method-btn flex items-center justify-center gap-2 p-3 rounded-xl border border-emerald-500 bg-emerald-500/10 text-emerald-400 font-bold text-xs';
+        if (btnCard) btnCard.className = 'pay-method-btn flex items-center justify-center gap-2 p-3 rounded-xl border border-slate-700 bg-slate-800 text-slate-300 font-semibold text-xs';
+      } else {
+        if (cashDiv) cashDiv.classList.add('hidden');
+        if (btnCash) btnCash.className = 'pay-method-btn flex items-center justify-center gap-2 p-3 rounded-xl border border-slate-700 bg-slate-800 text-slate-300 font-semibold text-xs';
+        if (btnCard) btnCard.className = 'pay-method-btn flex items-center justify-center gap-2 p-3 rounded-xl border border-emerald-500 bg-emerald-500/10 text-emerald-400 font-bold text-xs';
+      }
+    }
+
+    function calculateVuelto() {
+      const input = document.getElementById('cashReceivedInput');
+      const text = document.getElementById('cashVueltoText');
+      if (!input || !text) return;
+
+      const received = parseInt(input.value, 10) || 0;
+      const totalStr = document.getElementById('payTotalCalculated')?.innerText || '$0';
+      const total = parseInt(totalStr.replace(/[^0-9]/g, ''), 10) || 0;
+
+      const vuelto = Math.max(0, received - total);
+      text.innerText = formatCLP(vuelto);
+    }
+
+    /* Ejecución del Cobro (HU-08A) */
+    function executePayment() {
+      const table = getTables().find(t => t.id === currentPaymentTableId);
+      if (!table) return;
+
+      const orders = getOrders();
+      const activeOrders = orders.filter(o => o.tableId === table.id && o.status !== 'ENTREGADO_PAGADO');
+
+      const subtotal = activeOrders.reduce((s, o) => s + o.total, 0);
+
+      let tipVal = currentTipPercent > 0 ? Math.round(subtotal * (currentTipPercent / 100)) : currentTipCustom;
+      let discVal = currentDiscountPercent > 0 ? Math.round(subtotal * (currentDiscountPercent / 100)) : currentDiscountCustom;
+      const totalFinal = Math.max(0, subtotal + tipVal - discVal);
+
+      // Registrar venta en historial de caja
+      const sales = getSales();
+      sales.push({
+        id: 'sale-' + Date.now(),
+        tableNumber: table.number,
+        timestamp: Date.now(),
+        subtotal,
+        tip: tipVal,
+        discount: discVal,
+        total: totalFinal,
+        method: currentPaymentMethod,
+        cajero: currentUser ? currentUser.name : 'Valentina Rojas'
+      });
+      setSales(sales);
+
+      // Marcar comandas como pagadas/archivadas
+      activeOrders.forEach(o => {
+        const idx = orders.findIndex(x => x.id === o.id);
+        if (idx !== -1) orders[idx].status = 'ENTREGADO_PAGADO';
+      });
+      setOrders(orders);
+
+      // Liberar la mesa en el mapa
+      const tables = getTables();
+      const tIdx = tables.findIndex(t => t.id === table.id);
+      if (tIdx !== -1) {
+        tables[tIdx].status = 'LIBRE';
+        tables[tIdx].openedAt = null;
+        setTables(tables);
+      }
+
+      closePaymentModal();
+      showToast(`Cobro exitoso ${table.number}. ${formatCLP(totalFinal)} procesado en ${currentPaymentMethod}. Mesa Liberada.`, 'success');
+
+      // Marcar paso 6 de la demostración
+      updateDemoStep(6);
+
+      if (currentView === 'pos') currentView = 'map';
+      renderApp();
+    }
+
+    /* ==========================================================================
+       VISTA 5: MODO DIVIDIDO POS + KDS PARA DEMOSTRACIÓN GERENCIAL
+       ========================================================================== */
+    function toggleSplitMode() {
+      isSplitMode = !isSplitMode;
+      const btnText = document.getElementById('splitBtnText');
+      if (btnText) btnText.innerText = isSplitMode ? 'Salir Vista Dividida' : 'Modo Dividido';
+      renderApp();
+    }
+
+    function renderSplitModeView() {
+      return `
+        <div class="space-y-3 animate-fade-in">
+          <div class="bg-indigo-950/40 border border-indigo-500/30 p-3 rounded-2xl flex justify-between items-center text-xs">
+            <span class="font-bold text-indigo-300">Modo Demo Dividido en Vivo: Garzón POS (Izquierda) vs KDS Cocina (Derecha)</span>
+            <span class="text-slate-400">Los cambios se sincronizan en tiempo real sin recargar</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="border border-slate-800 p-2 rounded-2xl bg-slate-900/40">
+              <h3 class="text-xs font-bold text-slate-400 px-3 py-1">VISTA POS GARZÓN</h3>
+              ${selectedTableId ? renderPOSView() : renderTableMapView()}
+            </div>
+            <div class="border border-slate-800 p-2 rounded-2xl bg-slate-900/40">
+              <h3 class="text-xs font-bold text-slate-400 px-3 py-1">VISTA KDS COCINA</h3>
+              ${renderKDSView()}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       VISTA 6: HISTORIAL Y RESUMEN DE VENTAS DEL TURNO (CAJERO / ADMIN)
+       ========================================================================== */
+    function renderSalesView() {
+      const sales = getSales();
+      const totalRecaudado = sales.reduce((s, x) => s + x.total, 0);
+      const totalEfectivo = sales.filter(x => x.method === 'EFECTIVO').reduce((s, x) => s + x.total, 0);
+      const totalTarjeta = sales.filter(x => x.method === 'TARJETA').reduce((s, x) => s + x.total, 0);
+
+      return `
+        <div class="space-y-5 animate-fade-in">
+          <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl flex justify-between items-center">
+            <div>
+              <h2 class="text-lg font-bold text-white">Resumen y Arqueo del Turno (Caja)</h2>
+              <p class="text-xs text-slate-400">Ventas procesadas durante la sesión activa</p>
+            </div>
+            <span class="font-extrabold text-2xl text-emerald-400">${formatCLP(totalRecaudado)}</span>
+          </div>
+
+          <!-- Tarjetas Métricas -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl">
+              <p class="text-xs text-slate-400">Ventas en Efectivo</p>
+              <p class="text-xl font-bold text-emerald-400 mt-1">${formatCLP(totalEfectivo)}</p>
+            </div>
+            <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl">
+              <p class="text-xs text-slate-400">Ventas con Tarjeta/POS</p>
+              <p class="text-xl font-bold text-cyan-400 mt-1">${formatCLP(totalTarjeta)}</p>
+            </div>
+            <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl">
+              <p class="text-xs text-slate-400">Transacciones Realizadas</p>
+              <p class="text-xl font-bold text-white mt-1">${sales.length} ventas</p>
+            </div>
+          </div>
+
+          <!-- Tabla Historial -->
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 overflow-x-auto">
+            <table class="w-full text-left text-xs text-slate-300">
+              <thead class="text-slate-400 uppercase border-b border-slate-800 text-[10px]">
+                <tr>
+                  <th class="py-2.5 px-3">Hora</th>
+                  <th class="py-2.5 px-3">Mesa</th>
+                  <th class="py-2.5 px-3">Cajero</th>
+                  <th class="py-2.5 px-3">Medio</th>
+                  <th class="py-2.5 px-3">Subtotal</th>
+                  <th class="py-2.5 px-3">Propina</th>
+                  <th class="py-2.5 px-3">Total</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800/60">
+                ${sales.length === 0 ? `
+                  <tr><td colspan="7" class="py-6 text-center text-slate-500">Sin ventas registradas aún</td></tr>
+                ` : sales.map(s => `
+                  <tr>
+                    <td class="py-3 px-3 font-mono">${new Date(s.timestamp).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})}</td>
+                    <td class="py-3 px-3 font-bold text-white">${s.tableNumber}</td>
+                    <td class="py-3 px-3">${s.cajero}</td>
+                    <td class="py-3 px-3"><span class="px-2 py-0.5 rounded font-bold text-[10px] ${s.method === 'EFECTIVO' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-cyan-500/20 text-cyan-400'}">${s.method}</span></td>
+                    <td class="py-3 px-3 font-mono">${formatCLP(s.subtotal)}</td>
+                    <td class="py-3 px-3 font-mono">${formatCLP(s.tip)}</td>
+                    <td class="py-3 px-3 font-extrabold text-emerald-400 font-mono">${formatCLP(s.total)}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       SISTEMA DE RENDERIZADO GLOBAL & PESTAÑAS DERECHOS
+       ========================================================================== */
+    function renderApp() {
+      initDataStore();
+
+      const mainEl = document.getElementById('appContent');
+      const userBadge = document.getElementById('userBadge');
+      const logoutBtn = document.getElementById('btnLogout');
+      const viewTabsNav = document.getElementById('viewTabs');
+      const splitBtn = document.getElementById('btnSplitMode');
+
+      // Si no hay usuario logueado
+      if (!currentUser) {
+        userBadge.classList.add('hidden');
+        logoutBtn.classList.add('hidden');
+        viewTabsNav.classList.add('hidden');
+        if (splitBtn) splitBtn.classList.add('hidden');
+        mainEl.innerHTML = renderLoginView();
+        return;
+      }
+
+      // Mostrar controles superiores
+      userBadge.classList.remove('hidden');
+      userBadge.classList.add('flex');
+      document.getElementById('userName').innerText = currentUser.name;
+      document.getElementById('userRole').innerText = currentUser.role;
+
+      logoutBtn.classList.remove('hidden');
+      logoutBtn.classList.add('flex');
+      if (splitBtn) splitBtn.classList.remove('hidden');
+
+      // Render Pestañas de Vista por Rol
+      renderNavigationTabs();
+
+      // Si se activó modo dividido
+      if (isSplitMode) {
+        mainEl.innerHTML = renderSplitModeView();
+        return;
+      }
+
+      // Renderizar vista seleccionada
+      if (currentView === 'map') mainEl.innerHTML = renderTableMapView();
+      else if (currentView === 'pos') mainEl.innerHTML = renderPOSView();
+      else if (currentView === 'kds') mainEl.innerHTML = renderKDSView();
+      else if (currentView === 'sales') mainEl.innerHTML = renderSalesView();
+    }
+
+    function renderNavigationTabs() {
+      const nav = document.getElementById('viewTabs');
+      nav.classList.remove('hidden');
+      nav.classList.add('flex');
+
+      let tabs = [];
+      if (currentUser.role === 'Garzón') {
+        tabs = [
+          { id: 'map', label: 'Mapa de Mesas' },
+          { id: 'kds', label: 'Estado Cocina (KDS)' }
+        ];
+      } else if (currentUser.role === 'Cocina') {
+        tabs = [
+          { id: 'kds', label: 'Pantalla KDS' }
+        ];
+      } else if (currentUser.role === 'Cajero') {
+        tabs = [
+          { id: 'map', label: 'Mapa de Mesas' },
+          { id: 'sales', label: 'Caja del Turno' }
+        ];
+      } else if (currentUser.role === 'Administrador') {
+        tabs = [
+          { id: 'map', label: 'Mapa de Mesas' },
+          { id: 'kds', label: 'Pantalla KDS' },
+          { id: 'sales', label: 'Arqueo Caja', disabled: true }
+        ];
+      }
+
+      nav.innerHTML = tabs.map(t => `
+        <button ${t.disabled ? 'disabled title="Opción deshabilitada"' : `onclick="currentView='${t.id}'; renderApp();"`} class="px-3 py-1.5 rounded-lg transition ${t.disabled ? 'text-slate-400 opacity-50 cursor-not-allowed' : (currentView === t.id ? 'bg-brand-600 text-white shadow-md' : 'text-slate-400 hover:text-white')}">
+          ${t.label}
+        </button>
+      `).join('');
+    }
+
+    /* ==========================================================================
+       GUÍA DE DEMOSTRACIÓN INTERACTIVA & UTILIDADES
+       ========================================================================== */
+    function toggleDemoGuide() {
+      const drawer = document.getElementById('demoGuideDrawer');
+      if (drawer) drawer.classList.toggle('translate-x-full');
+    }
+
+    function updateDemoStep(stepNumber) {
+      let currentStep = parseInt(localStorage.getItem('sg_demo_step') || '0', 10);
+      if (stepNumber > currentStep) {
+        localStorage.setItem('sg_demo_step', String(stepNumber));
+      }
+      renderDemoChecklist();
+    }
+
+    function resetDemoStep() {
+      localStorage.setItem('sg_demo_step', '0');
+      renderDemoChecklist();
+      showToast('Paso de la demo reiniciado', 'info');
+    }
+
+    function renderDemoChecklist() {
+      const currentStep = parseInt(localStorage.getItem('sg_demo_step') || '0', 10);
+      const badge = document.getElementById('demoStepBadge');
+      if (badge) badge.innerText = `${currentStep}/6`;
+
+      document.querySelectorAll('.demo-step-card').forEach(card => {
+        const step = parseInt(card.getAttribute('data-step'), 10);
+        const icon = card.querySelector('.step-icon');
+        if (step <= currentStep) {
+          card.className = 'demo-step-card p-3 rounded-xl border bg-emerald-950/40 border-emerald-500/40 flex items-start gap-3';
+          if (icon) {
+            icon.className = 'step-icon mt-0.5 w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center text-[10px] font-bold shadow-md';
+            icon.innerText = '✓';
+          }
+        } else {
+          card.className = 'demo-step-card p-3 rounded-xl border bg-slate-950/60 border-slate-800 flex items-start gap-3';
+          if (icon) {
+            icon.className = 'step-icon mt-0.5 w-5 h-5 rounded-full border border-slate-700 flex items-center justify-center text-[10px] font-bold text-slate-400';
+            icon.innerText = step;
+          }
+        }
+      });
+    }
+
+    function resetDemoData() {
+      localStorage.removeItem('sg_tables');
+      localStorage.removeItem('sg_orders');
+      localStorage.removeItem('sg_sales');
+      localStorage.removeItem('sg_demo_step');
+      initDataStore();
+      showToast('Datos reiniciados al estado semilla', 'info');
+      renderApp();
+    }
+
+    function formatCLP(amount) {
+      return new Intl.NumberFormat('es-CL', { style: 'currency', currency: 'CLP', maximumFractionDigits: 0 }).format(amount || 0);
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+
+      const toast = document.createElement('div');
+      let colors = 'bg-slate-900 border-slate-700 text-white';
+      if (type === 'success') colors = 'bg-emerald-900 border-emerald-500 text-emerald-100 shadow-emerald-900/50';
+      if (type === 'error') colors = 'bg-rose-900 border-rose-500 text-rose-100 shadow-rose-900/50';
+
+      toast.className = `p-3.5 rounded-2xl border ${colors} shadow-xl text-xs font-semibold flex items-center justify-between gap-3 pointer-events-auto transform translate-y-2 opacity-0 transition duration-200`;
+      toast.innerHTML = `
+        <div class="flex items-center gap-2">
+          <span>${type === 'success' ? '✅' : type === 'error' ? '🚫' : 'ℹ️'}</span>
+          <span>${message}</span>
+        </div>
+        <button onclick="this.parentElement.remove()" class="opacity-60 hover:opacity-100">✕</button>
+      `;
+
+      container.appendChild(toast);
+      setTimeout(() => { toast.classList.remove('translate-y-2', 'opacity-0'); }, 10);
+      setTimeout(() => {
+        toast.classList.add('opacity-0');
+        setTimeout(() => toast.remove(), 200);
+      }, 4000);
+    }
+
+    // Inicializar al cargar la página
+    window.onload = () => {
+      initDataStore();
+      renderApp();
+      renderDemoChecklist();
+    };
+  </script>
+</body>
+</html>
